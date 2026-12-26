@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kaşe Benden! - Yapım Planı</title>
+<style>
+@page{size:A4;margin:17mm 17mm 16mm}
+*{box-sizing:border-box}
+body{font:10.6pt/1.5 "Segoe UI",sans-serif;color:#26221e;margin:0 auto;max-width:178mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font:700 44pt/1 Georgia,serif;color:#b3261e;margin:0 0 3mm}
+h2{font:700 18pt/1.2 Georgia,serif;color:#b3261e;margin:9mm 0 3mm;border-bottom:1.5px solid #b3261e;padding-bottom:1.5mm;break-after:avoid}
+h3{font-size:12pt;margin:5mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.6mm}ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9.6pt}
+th{text-align:left;background:#26221e;color:#fff;padding:1.6mm 2mm}
+td{padding:1.5mm 2mm;border-bottom:1px solid #cfc6b8;vertical-align:top}
+tr,.box,.swap{break-inside:avoid}
+.n{white-space:nowrap}
+.box{background:#f6efe2;padding:3.5mm 4.5mm;margin:3mm 0 4mm}
+.box p:last-child{margin:0}
+.lead{font-size:13pt;line-height:1.45}
+.meta{color:#6b6258;margin-bottom:7mm}
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0 4mm}
+.swap>div{border:1.5px solid #26221e;padding:3mm 4mm}
+.swap b{color:#b3261e}
+.pb{break-before:page}
+</style></head><body>
+
+<h1>KAŞE BENDEN!</h1>
+<p class="meta">Yapım Planı · DPÜ Game Jam 2026 · Tema: <b>Dokunduğun Değişir</b><br>Şehirde gezilen sürüm. Mekanik ve günler konusunda GDD v0.3 yerine bu plan geçerlidir.</p>
+
+<h2>1. Oyun artık ne?</h2>
+<p class="lead">Belediye başkanısın ve elinde sihirli bir kaşe var. Kasabada yürür, bir şeyin gücünü kaşenle alır, başka bir şeye basarsın. Güvercinin uçmasını alıp otobüse verirsen otobüs uçar. Ama güvercin artık yürümek zorundadır.</p>
+<ul>
+<li><b>Her gücün tek bir sahibi var.</b> Kaşe güç üretmez, yalnızca yerini değiştirir. Bir derdi çözmek için başka birinden bir şey almak zorundasın.</li>
+<li><b>Dokununca iki taraf da değişir.</b> Dokunduğun şeyin gücü kaşene, kaşendeki güç ona geçer. Kaşe boşsa yalnızca alırsın; o şeyin gücü yoksa yalnızca verirsin.</li>
+<li><b>Yanlış cevap yok.</b> Gün tekrarı ve kaybetme yok. Yaptığın her şey haberlere düşer, bir kısmı ertesi gün dert olarak geri gelir.</li>
+</ul>
+
+<h3>Güçler ve sahipleri</h3>
+<table><tr><th>Güç</th><th>Sahibi</th><th>Gücü alınınca ne olur?</th></tr>
+<tr><td><b>UÇAN</b></td><td>Güvercinler</td><td>Yere iner. Haber: "Güvercinler yürüyor, yaya geçidi tıkandı."</td></tr>
+<tr><td><b>MİNİK</b></td><td>Haydar'ın maket evi</td><td>Meydanın kenarında gerçek boy bir apartmana döner. Haber: "Kaçak yapı bir gecede yükseldi."</td></tr>
+<tr><td><b>DEV</b></td><td>Koca çınar</td><td>Fidan kadar kalır. Haber: "Kasaba gölgesiz kaldı."</td></tr>
+<tr><td><b>CANLI</b></td><td>Belediye köpeği Damga</td><td>Uyuyakalır. Haber: "Damga iki gündür uyuyor."</td></tr>
+<tr><td><b>TAŞ</b></td><td>Rıfat'ın heykeli (son gün açılır)</td><td>Eski başkan Rıfat uyanır.</td></tr></table>
+
+<h3>Bir gün nasıl geçer?</h3>
+<ol>
+<li><b>Makam odası.</b> TV'de dünkü yaptıklarının haberi döner. Masaya oturursun, Nermin günün derdini getirir.</li>
+<li><b>Sokak.</b> Kapıdan kasabaya çıkarsın. Neye bakarsan adını ve gücünü görürsün. Gücü bulur, taşır, basarsın.</li>
+<li><b>Dönüş.</b> Dert çözülünce odaya dönersin. Akşam haberi sonucu gösterir, yeni gün başlar.</li>
+</ol>
+
+<h3>Günler</h3>
+<table><tr><th>Gün</th><th>Dert</th><th>İşe yarayan güçler</th></tr>
+<tr><td>1. Miras</td><td>Köprü yıkıldı, otobüs karşıya geçemiyor.</td><td>UÇAN: üstünden geçer. MİNİK: kayığa sığar.</td></tr>
+<tr><td>2. Koku</td><td>Meydanda çöp dağı var.</td><td>MİNİK: kovaya sığar. UÇAN: gider. CANLI: kendi yürüyüp gider.</td></tr>
+<tr><td>3. Kıtlık</td><td>Pazarda tek bir karpuz kaldı.</td><td>DEV: herkese yeter.</td></tr>
+<tr><td>4. Açılış</td><td>Heykelin örtüsü açılır, Nermin mazbatana kaşe ister.</td><td>Kaşeyi son kez basarsın: <b>kendine</b>.</td></tr></table>
+<p><b>Final:</b> Kaşende ne kaldıysa ona dönüşürsün: taş, dev, minik, uçan ya da hoplayan başkan. Kaşen <b>boşsa</b> normal bir insan olarak kalırsın, iyi final budur. Yani son gün gücü bir yere bırakman gerekir. Rıfat'ı uyandırdıysan ve kaşen boşsa çayı o getirir (gizli final).</p>
+
+<h2 class="pb">2. Harita işi (haritayı yapan için)</h2>
+<p><b>Hedef:</b> Küçük ama dolu bir kasaba. Bir uçtan diğerine yürümek <b>en fazla 30 saniye</b> sürmeli, yani yaklaşık 100 × 100 metre. Büyük harita oyunu iyileştirmez, yalnızca yürütür.</p>
+<p><b>Çalışacağın yer:</b> <code>Assets/Scenes/GameScene</code>. TestScene'e dokunma, orada kod deneniyor.</p>
+
+<h3>Yapılacak yerler (bu sırayla)</h3>
+<table><tr><th>#</th><th>Yer</th><th>İçinde ne olmalı?</th></tr>
+<tr><td>1</td><td><b>Meydan</b></td><td>Belediye binası, önünde boş bir alan. Güvercinler, koca çınar, çöp dağı ve örtülü heykel burada durur. Kenarda maket evin büyüyeceği boş bir arsa.</td></tr>
+<tr><td>2</td><td><b>Nehir ve yıkık köprü</b></td><td>Meydandan görünen bir yol nehirde kesilir, otobüs orada bekler. Karşı kıyıda otobüsün ineceği boş yol. Oyuncunun karşıya geçebileceği <b>sağlam bir yaya köprüsü</b> şart.</td></tr>
+<tr><td>3</td><td><b>Pazar sokağı</b></td><td>Birkaç tezgâh ve ortada karpuz için boş alan.</td></tr>
+<tr><td>4</td><td><b>Kenarlar</b></td><td>Binalar, çit ya da ağaçlarla kapalı sınır. Oyuncu haritadan çıkamamalı.</td></tr>
+<tr><td>5</td><td><b>Makam odası</b></td><td>Haritadan uzakta ayrı, küçük bir oda (yaklaşık 8 × 6 m). Belediye binasının içini oymaya gerek yok, kapıdan ışınlanacağız. Masa ve TV hazır prefab, onları kodu yazan koyacak.</td></tr></table>
+
+<h3>Kaşelenecek nesneler</h3>
+<p>Modellerin çoğu paketimizde (<code>JC_LP_MegaCity/Prefabs</code>) hazır.</p>
+<table><tr><th>Nesne</th><th>Model</th><th>Yer</th><th>Çevresinde boşluk</th></tr>
+<tr><td>Otobüs</td><td>SM_Vehicles_Bus_V1</td><td>Yıkık köprünün başı</td><td>Üstü açık, karşı kıyı boş</td></tr>
+<tr><td>Koca çınar</td><td>SM_Nature_Tree_01</td><td>Meydan</td><td>5 m</td></tr>
+<tr><td>Maket ev</td><td>SM_Buildings_House_01_V1</td><td>Meydan kenarındaki arsa</td><td>7 × 13 m, 16 m yüksek</td></tr>
+<tr><td>Çöp dağı</td><td>TestScene'deki yığın hazır</td><td>Meydan</td><td>10 m (DEV olabilir)</td></tr>
+<tr><td>Karpuz</td><td>SM_Food_Watermelon_01</td><td>Pazar</td><td>4 m</td></tr>
+<tr><td>Güvercinler</td><td>Geçicisi hazır</td><td>Meydan</td><td>Üstü açık</td></tr>
+<tr><td>Köpek</td><td><b>Pakette yok</b></td><td>Belediye kapısı</td><td>3 m</td></tr>
+<tr><td>Rıfat'ın heykeli</td><td><b>Pakette yok</b></td><td>Meydan ortası</td><td>3 m</td></tr></table>
+<p><b>Bulman gerekenler:</b> köpek, güvercin ve takım elbiseli bir insan modeli. İnsan modeli üç işe yarar: Rıfat (griye boyanınca heykel), Nermin ve yoldan geçenler. Ücretsiz ve jam'de kullanılabilir lisanslı olmalı; lisansını not al.</p>
+
+<h3>Uyman gereken teknik kurallar</h3>
+<ul>
+<li>Kaşelenecek nesnelerde <b>Static kapalı</b> olmalı. Açıksa uçmaz, büyümez.</li>
+<li>Her birinde <b>collider</b> olmalı. Yoksa oyuncu nişan alamaz.</li>
+<li>Her birinin <b>pivotu yerde</b> olmalı. Değilse büyüyünce zemine gömülür. Çözüm: yere boş bir nesne koy, modeli altına al.</li>
+<li>Her birine bakan boş bir nesne koy, adı <code>HaberKamerasi</code> olsun. TV görüntüsü oradan alınacak.</li>
+<li>Binalar, zemin ve dekor <b>Static açık</b> kalsın, oyun daha akıcı çalışır.</li>
+<li>Player prefabı sahneye konunca sahnedeki <b>Main Camera silinmeli</b>. Kamera prefabın içinde.</li>
+</ul>
+
+<h2 class="pb">3. Kod işi (kodu yazan için)</h2>
+<h3>Hazır olanlar</h3>
+<p>FPS kontrolcüsü, oturma, Nermin'in evrak getirmesi, TV ve haberler, beş gücün görsel etkisi, güç takası.</p>
+<h3>Yapılacaklar (bu sırayla)</h3>
+<table><tr><th>#</th><th>İş</th><th>Nereden geliyor?</th></tr>
+<tr><td>1</td><td>Kaşe oyuncunun elinde. Nesneye bakınca adı ve gücü çıkar, sol tıkla basılır.</td><td>Kaşe masadan ele taşınır.</td></tr>
+<tr><td>2</td><td>Nesnelerin baştan bir gücü olabilir. Kaşe boş olabilir.</td><td><code>CityObject</code> ve <code>Stamp</code> genişler.</td></tr>
+<tr><td>3</td><td>Basma hissi: darbe animasyonu, mürekkep, ses, iki ikonun yer değiştirmesi.</td><td>Yeni.</td></tr>
+<tr><td>4</td><td>Evrak artık dert anlatır. Üzerinde güç yazmaz, masada kaşelenmez.</td><td>Masa kodu sadeleşir.</td></tr>
+<tr><td>5</td><td>Gün akışı: dert, sokak, çözüm, haber. Gün tekrarı kalkar.</td><td><code>DayManager</code> değişir.</td></tr>
+<tr><td>6</td><td>Sahibinden alınan güçler ertesi sabah haber olur.</td><td>Mevcut haber döngüsü kullanılır.</td></tr>
+<tr><td>7</td><td>Kapı: oda ile meydan arasında kararmalı geçiş.</td><td>Yeni.</td></tr>
+<tr><td>8</td><td>Son gün: heykel, kendine basma, finaller.</td><td>Yeni.</td></tr></table>
+
+<h2>4. Sıra ve buluşma noktaları</h2>
+<table><tr><th>Aşama</th><th>Kod</th><th>Harita</th><th>Bitti sayılması için</th></tr>
+<tr><td><b>0. Hazırlık</b></td><td>Şu anki işi commit ve push et.</td><td>Projeyi çek, GameScene'i aç.</td><td>İkinizde de aynı proje açılıyor.</td></tr>
+<tr><td><b>1. Çekirdek</b></td><td>İş 1 ve 2, TestScene'de.</td><td>Gri kutularla kaba harita: meydan, nehir, pazar.</td><td>Güvercinden alıp otobüse vermek eğlenceli mi? İkiniz de deneyin.</td></tr>
+<tr><td><b>2. İlk gün</b></td><td>İş 3, 4, 5 ve 7.</td><td>Meydan ve nehir gerçek modellerle.</td><td>1. gün GameScene'de baştan sona oynanıyor.</td></tr>
+<tr><td><b>3. Bütün oyun</b></td><td>İş 6 ve 8, 2-4. günler.</td><td>Pazar, sınırlar, oda, köpek ve heykel.</td><td>Oyun başından finale kadar bitiyor.</td></tr>
+<tr><td><b>4. Cila</b></td><td>Ses, hata düzeltme, build.</td><td>Işık, dekor, yoldan geçenler.</td><td>Oyunu bilmeyen biri yardımsız bitiriyor.</td></tr></table>
+<div class="box"><p><b>1. aşama en önemlisi.</b> Çekirdek gri kutularla eğlenceli değilse güzel harita onu kurtarmaz. O noktada durup mekaniği düzeltin.</p></div>
+
+<h3>Aynı projede çakışmamak için</h3>
+<ul>
+<li>Kodu yazan TestScene'de, haritayı yapan GameScene'de çalışır. Aynı sahneyi aynı anda kimse açıp kaydetmez.</li>
+<li><code>Scripts</code> ve mevcut prefablar kodu yazanın, harita ve yeni modeller haritayı yapanındır.</li>
+<li>Her aşama sonunda ikiniz de push edin. GameScene'e oyuncu, masa ve oyun yönetimini kodu yazan koyar; o sırada haritayı yapan sahneyi değiştirmez.</li>
+</ul>
+
+<h3>Yetişmezse kesilecekler (bu sırayla)</h3>
+<ol>
+<li>Yoldan geçenler ve dekor.</li>
+<li>3. gün: karpuz ve pazar sokağı.</li>
+<li>Finallerin görüntüleri: yalnızca haber yazısı kalır.</li>
+<li>2. gün: çöp dağı.</li>
+</ol>
+<p><b>Kesilmeyecekler:</b> gücü bir şeyden alıp başkasına vermek, haberler ve son gün kendine basmak. Temayı bu üçü taşıyor.</p>
+</body></html>

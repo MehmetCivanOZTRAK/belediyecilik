@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Kaşe Benden! - GDD v0.2</title>
+<html lang="tr"><head><meta charset="utf-8"><title>Kaşe Benden! - GDD v0.3</title>
 <style>
 @page{size:A4;margin:17mm 17mm 16mm}
 *{box-sizing:border-box}
@@ -23,70 +23,74 @@ tr,.box,.swap{break-inside:avoid}
 </style></head><body>
 
 <h1>KAŞE BENDEN!</h1>
-<p class="meta">Oyun Tasarım Dokümanı v0.2 · DPÜ Game Jam 2026 · Tema: <b>Dokunduğun Değişir</b><br>Unity · Tek oyuncu · Masa başı karar oyunu · Hedef süre 6-8 dakika</p>
+<p class="meta">Oyun Tasarım Dokümanı v0.3 · DPÜ Game Jam 2026 · Tema: <b>Dokunduğun Değişir</b><br>Unity · Tek oyuncu · Birinci şahıs karar ve bulmaca oyunu · Hedef süre 8-10 dakika</p>
 
-<p class="lead">Yeni seçilmiş bir belediye başkanısın. Masandaki kaşenin bir gücü var, önüne gelen her evrağın da. Kaşeyi bastığında ikisi yer değiştirir: kaşedeki güç evrağa geçip şehirde gerçekleşir, evraktaki güç kaşene yerleşir. Şehrin haline bakıp her evrakta tek bir soruya cevap verirsin: <b>basmalı mıyım, basmamalı mıyım?</b></p>
+<p class="lead">Yeni seçilmiş bir belediye başkanısın. Kaşende bir güç var: örneğin <b>UÇAN</b>. Önüne otobüslerle ilgili bir evrak geliyor. Basarsan şehirdeki otobüsler uçar, evraktaki güç de kaşene geçer. Sonucu makam odandaki televizyondan, haberlerde izlersin. Her evrakta tek bir soru var: <b>basmalı mıyım, basmamalı mıyım?</b></p>
 
 <h2>1. Tema: Dokunduğun Değişir</h2>
-<p>Her kaşe darbesi üç şeyi birden değiştirir:</p>
 <ul>
-<li><b>Evrak değişir.</b> Dilekçe sahibinin istediği güç gider, senin kaşendeki güç gelir.</li>
-<li><b>Kaşe değişir.</b> Evrağın eski gücü artık sende. Sıradaki kararını onunla vereceksin.</li>
-<li><b>Şehir değişir.</b> Pencereden görünen kasaba, evrağın yeni gücüne göre anında tepki verir.</li>
+<li><b>Şehir değişir.</b> Evrakta adı geçen şey, kaşendeki gücü alır. Otobüs uçar, çöp dağı minicik kalır, dere taş kesilir.</li>
+<li><b>Kaşe değişir.</b> Evraktaki güç artık sende. Sıradaki evrağa onunla basacaksın.</li>
+<li><b>Sen değişirsin.</b> Son evrak kendi mazbatandır. Ona basarsan güç bu kez sana geçer.</li>
 </ul>
-<p>Finalde dördüncüsü eklenir: önüne kendi mazbatan gelir. O kâğıda dokunursan <b>sen</b> değişirsin.</p>
 
 <h2>2. Ana mekanik: güç takası</h2>
 <h3>Güçler</h3>
-<p>Oyunda dört güç vardır. Kaşe de evrak da her an bunlardan yalnızca birini taşır.</p>
-<table><tr><th>Güç</th><th>Etki</th><th>Dokunduğu şeye ne yapar?</th></tr>
-<tr><td><b>COŞTUR</b></td><td class="n">+3</td><td>Çığırından çıkarır: zıplar, taşar, parlar.</td></tr>
-<tr><td><b>BÜYÜT</b></td><td class="n">+2</td><td>Şişirip büyütür.</td></tr>
-<tr><td><b>KÜÇÜLT</b></td><td class="n">−2</td><td>Büzüp ufaltır.</td></tr>
-<tr><td><b>SÖNDÜR</b></td><td class="n">−3</td><td>Rengini alır, taş gibi dondurur.</td></tr></table>
+<p>Beş güç vardır. Kaşe de evrak da her an yalnızca birini taşır. Sayı ve puan yoktur; gücün ne yaptığı adından anlaşılır.</p>
+<table><tr><th>Güç</th><th>Şehirde ne olur?</th></tr>
+<tr><td><b>UÇAN</b></td><td>Havalanır, gökyüzünde süzülür.</td></tr>
+<tr><td><b>DEV</b></td><td>Kat kat büyür.</td></tr>
+<tr><td><b>MİNİK</b></td><td>Avuç içi kadar kalır.</td></tr>
+<tr><td><b>TAŞ</b></td><td>Grileşir, olduğu yerde donup kalır.</td></tr>
+<tr><td><b>CANLI</b></td><td>Canlanır, hoplar, kendi başına gezinir.</td></tr></table>
 
 <h3>Evrakta ne yazar?</h3>
 <ul>
-<li><b>Konu:</b> Şehrin hangi göstergesini etkilediği (Su, Kasa veya Neşe).</li>
-<li><b>Güç:</b> Dilekçe sahibinin istediği etki. Kaşeyi basarsan bu etki şehre gitmez, kaşene geçer.</li>
-<li><b>Reddedilirse:</b> Basmazsan aynı göstergede ne olacağı. Her zaman +2 veya −2'dir ve açıkça yazar.</li>
+<li><b>Hedef:</b> Şehirde neyin değişeceği. Örnek: Otobüsler.</li>
+<li><b>Güç:</b> Dilekçe sahibinin istediği şey. Örnek: "Dar sokaklar için otobüsler <b>MİNİK</b> olsun."</li>
 </ul>
 
 <h3>Karar</h3>
 <div class="swap">
-<div><b>KAŞELE</b><br>Konunun göstergesine <b>kaşenin</b> gücü uygulanır. Sonra kaşe ile evrak güçlerini takas eder.</div>
-<div><b>REDDET</b><br>Göstergeye evrakta yazan ret bedeli uygulanır. Kaşenin gücü aynı kalır.</div>
+<div><b>KAŞELE</b><br>Hedef, <b>kaşendeki</b> gücü alır. Evrakta yazan güç kaşene geçer.</div>
+<div><b>REDDET</b><br>Hedef olduğu gibi kalır. Kaşendeki güç sende kalır.</div>
 </div>
 
-<div class="box"><p><b>Örnek.</b> Kasaba kurak, Su 3. Kaşende BÜYÜT (+2) var. Önüne "Su kesintisi programı" geliyor; gücü KÜÇÜLT (−2), reddedilirse Su −2.</p>
-<p><b>Kaşelersen:</b> Kesinti kâğıdı BÜYÜT gücünü alır, meydandaki çeşme dev gibi büyüyüp fışkırır ve Su 5 olur. Kuraklığı bir kesinti evrağıyla çözdün. Ama artık kaşende KÜÇÜLT var.<br>
-<b>Reddedersen:</b> Halk suyu hoyratça kullanır, Su 1'e düşer. BÜYÜT sende kalır.</p></div>
+<div class="box"><p><b>Örnek.</b> Haberlerde köprünün yıkıldığını, otobüslerin karşıya geçemediğini gördün. Kaşende UÇAN var. Önüne "Otobüsler MİNİK olsun" evrağı geldi.</p>
+<p><b>Kaşelersen:</b> Otobüsler minik olmaz, <b>uçar</b> ve nehrin üstünden geçer. Yanlış evrakla doğru işi yaptın. Kaşende artık MİNİK var.<br>
+<b>Reddedersen:</b> Otobüsler nehrin kıyısında bekler. UÇAN sende kalır.</p></div>
+<p><b>Temel kural:</b> Kaşe güç üretmez, yalnızca yerini değiştirir. Hikâyenin anahtarı da bu cümledir.</p>
 
-<p><b>Temel kural:</b> Kaşe güç üretmez, yalnızca yerini değiştirir. Bu cümle hem mekaniğin özeti hem de hikâyenin anahtarıdır.</p>
-
-<h2>3. Şehrin durumu</h2>
-<p>Üç gösterge vardır ve her biri 0-10 arasındadır. Azı da çoğu da zararlıdır, amaç ortada tutmaktır. Bu yüzden eksi güçler "kötü" değildir: sel basmış kasabada KÜÇÜLT tam aradığın şeydir.</p>
-<table><tr><th>Gösterge</th><th>0'a inerse</th><th>10'a çıkarsa</th><th>Kasabada nasıl görünür?</th></tr>
-<tr><td><b>Su</b></td><td>Kuraklık</td><td>Sel</td><td>Derenin seviyesi, çimenin rengi</td></tr>
-<tr><td><b>Kasa</b></td><td>İflas</td><td>Altın humması, fiyatlar uçar</td><td>Pazar tezgâhları, altın yığınları</td></tr>
-<tr><td><b>Neşe</b></td><td>İsyan</td><td>Bitmeyen festival, kimse çalışmaz</td><td>Meydandaki kalabalık, bayraklar, müzik</td></tr></table>
+<h2>3. Şehrin durumu: krizler ve haberler</h2>
+<p>Şehrin durumunu gösterge çubukları değil, <b>televizyon</b> anlatır.</p>
 <ul>
-<li><b>3-7 arası</b> sakin bölgedir. <b>1-2</b> ve <b>8-9</b> kriz bölgesidir, kasaba gözle görülür biçimde bozulur.</li>
-<li><b>0 veya 10</b> olursa şehir çöker ve o gün baştan başlar. Oyunun tamamı baştan oynanmaz.</li>
-<li><b>Gece olunca</b> her gösterge 5'e doğru 1 puan yaklaşır, kasaba biraz toparlanır.</li>
-<li><b>Başlangıç:</b> Su 3, Kasa 5, Neşe 7, kaşede BÜYÜT.</li>
+<li><b>Sabah haberleri</b> o günün krizlerini gösterir: "Köprü yıkıldı, otobüsler karşıya geçemiyor."</li>
+<li><b>Son dakika:</b> Bir evrağı kaşeleyince televizyon hemen o noktaya bağlanır, değişimi canlı görürsün.</li>
+<li><b>Akşam haberleri</b> günü özetler ve krizlerin çözülüp çözülmediğini söyler.</li>
 </ul>
+<h3>Kazanma ve kaybetme</h3>
+<ul>
+<li>Her krizin çözümü, <b>doğru hedefe doğru gücü</b> vermektir. Oyun çözümü söylemez, oyuncu haberden çıkarır.</li>
+<li>Günün bütün krizleri çözülürse ertesi güne geçilir. Çözülmezse o gün baştan başlar.</li>
+<li>Kaşedeki güç geceden sabaha kalır. Değiştirdiğin şeyler de sonraki günlerin haberlerinde görünmeye devam eder: 3. günde bile arkadan uçan bir otobüs geçer.</li>
+</ul>
+<h3>Zorluk nereden geliyor?</h3>
+<ul>
+<li><b>Saklamak:</b> Elindeki güç az sonra lazım olacak. Araya giren evrağa basarsan onu kaybedersin.</li>
+<li><b>Almak:</b> İhtiyacın olan güç, krizle ilgisi olmayan bir evrakta duruyor. Onu almak için o evrağı da kaşelemen gerekir.</li>
+</ul>
+<p>Bunu planlayabilmek için masada <b>gündem kâğıdı</b> durur: o gün gelecek evrakların hedefleri sırayla yazar. Güçleri yazmaz, onlar evrak gelince görülür.</p>
 
 <h2>4. Oynanış</h2>
 <ol>
-<li><b>Evrak gelir.</b> Sekreter Nermin evrağı masaya bırakır, bir cümleyle özetler.</li>
-<li><b>Şehre bak.</b> Pencereden kasabayı ve üç göstergeyi gör.</li>
-<li><b>Sıradakine bak.</b> Bir sonraki evrağın konusu ve gücü tepsinin ucundan görünür. Plan yapmayı sağlayan şey budur.</li>
-<li><b>Karar ver.</b> Kaşeyi sürükleyip evrağa bas ya da evrağı ret kutusuna at.</li>
-<li><b>Sonucu izle.</b> Güçler yer değiştirir, kasaba tepki verir, yeni evrak gelir.</li>
+<li><b>Odaya gir.</b> Makam odasında birinci şahıs dolaşırsın. Sabah haberleri açıktır, krizleri öğrenirsin.</li>
+<li><b>Masaya otur (E).</b> Sekreter Nermin ilk evrağı getirir.</li>
+<li><b>Evrağa odaklan.</b> Tıklayınca kamera yaklaşır, hedefi ve gücü okursun.</li>
+<li><b>Karar ver.</b> Kaşeyi alıp bas ya da evrağı RET kutusuna gönder.</li>
+<li><b>Haberi izle.</b> Kaşelediysen kamera masadan televizyona döner, birkaç saniyelik son dakika haberi oynar.</li>
+<li><b>Gün biter.</b> Evraklar bitince akşam haberleri sonucu söyler.</li>
 </ol>
-<p>Oyuncu her evrakta iki soruyu birlikte tartar: "Kaşemdeki güç şu an bu göstergeye iyi gelir mi?" ve "Bu evraktaki gücü üstüme almak istiyor muyum?" Cevaplar çoğu zaman çelişir, oyun da orada başlar.</p>
-<p><b>Kontroller:</b> Yalnızca fare. Süre sınırı yok. Kaşe evrağın üstündeyken göstergede olası sonuç soluk biçimde görünür.</p>
+<p><b>Kontroller:</b> WASD ve fare ile dolaş, E ile otur/kalk, sol tık ile incele/al/bas, sağ tık ile geri dön. Süre sınırı yoktur.</p>
 
 <h2>5. Hikâye</h2>
 <h3>Kişiler</h3>
@@ -94,82 +98,91 @@ tr,.box,.swap{break-inside:avoid}
 <li><b>Sen:</b> Seçimi tek oyla kazanan, hiçbir şeyden haberi olmayan yeni başkan.</li>
 <li><b>Nermin:</b> Belediyenin emektar sekreteri. Her şeyi bilir, yarısını söyler.</li>
 <li><b>Haydar Çimento:</b> Kaşenin gücünü fark edip kendine çalıştırmak isteyen müteahhit.</li>
-<li><b>Rıfat Kalıcı:</b> Yirmi yıllık eski başkan. Seçim gecesi ortadan kayboldu. Aynı gece meydanda ona tıpatıp benzeyen bir heykel belirdi.</li>
+<li><b>Damgacık TV sunucusu:</b> En saçma olayı bile aynı ciddiyetle anlatır: "Otobüsler rötarsız havalandı."</li>
+<li><b>Rıfat Kalıcı:</b> Yirmi yıllık eski başkan. Seçim gecesi kayboldu. Aynı gece meydanda ona tıpatıp benzeyen bir heykel belirdi.</li>
 </ul>
 
 <h3>1. Gün: Miras</h3>
-<p>Kasabanın adı Damgacık. Makam odasına girersin; masada eski bir kaşe ve Rıfat'ın el yazısıyla bir not vardır: <i>"Her şeye basma."</i> İlk evrak su kesintisidir. Kaşeyi basarsın, çeşme büyür ve fışkırır. Nermin hiç şaşırmaz: "Rıfat Bey de ilk gün böyle bakmıştı."</p>
+<p>Damgacık kasabasında makam odana girersin. Masada eski bir kaşe ve Rıfat'ın notu vardır: <i>"Her şeye basma."</i> Haberlerde iki kriz var: köprü yıkıldı, otobüsler karşıya geçemiyor; grev yüzünden meydanda çöp dağı birikti. Otobüs evrağına basarsın ve televizyonda otobüsler havalanır. Nermin hiç şaşırmaz: "Rıfat Bey de ilk gün böyle bakmıştı."</p>
 <h3>2. Gün: Kuyruk</h3>
-<p>Kaşenin mucizesi duyulur, kapıda kuyruk oluşur. Haydar da belediye binasına kat çıkmak için gelir. Verdiğin her karar birini sevindirir ama kaşende hep başkasının isteği kalır. Akşam Nermin meydandaki heykelin tozunu alırken kaidesinde kırmızı bir mühür izi fark eder: senin kaşenin izi.</p>
+<p>Kaşenin mucizesi haberlere çıkmıştır, kapıda kuyruk vardır. Haydar belediye binasını büyütüp ihaleyi almak ister. Bu sırada pazarda yiyecek tükenir, trafiğe sıkışan itfaiye tepedeki yangına yetişemez. Akşam haberlerinde kamera meydandan geçerken heykelin kaidesinde kırmızı bir mühür izi görünür: senin kaşenin izi.</p>
 <h3>3. Gün: Fırtına</h3>
-<p>Hava bozar, dere kabarır, kasabada altın söylentisi yayılır. Haydar altın ruhsatını kaşeletmek için bastırır. Çekmecede Rıfat'ın defterini bulursun: <i>"Kaşe güç üretmiyor, yalnızca yerini değiştiriyor. Yirmi yıl hep işime geleni şehre bastım. İşime gelmeyenler kaşede kaldı. Seçimi kaybedince kendi adıma bir mazbata yazdım. Ama elimde SÖNDÜR kalmıştı."</i> Heykel, Rıfat'ın kendisidir.</p>
+<p>Kasabanın üstüne dev bir kara bulut çöker, dere taşar. Haydar altın madenini kaşeletmek için bastırır. Çekmecede Rıfat'ın defterini bulursun: <i>"Kaşe güç üretmiyor, yalnızca yerini değiştiriyor. Seçimi kaybedince kendi adıma bir mazbata yazdım. Ama kaşede TAŞ kalmıştı."</i> Heykel, Rıfat'ın kendisidir.</p>
 <h3>4. Gün: Mazbata</h3>
-<p>Fırtına diner, borçlular kapıya dayanır, Haydar bir zafer şenliği ister. Ardından iki özel evrak gelir. Birincisi heykelin meydandan kaldırılmasıdır: kaşende COŞTUR varsa Rıfat'ı uyandırabilirsin, ama onu taşa çeviren SÖNDÜR bu kez senin kaşene geçer. İkincisi senin mazbatandır. Rıfat'ın durduğu yerde, aynı kâğıdın başında, elinde kaşeyle duruyorsun.</p>
+<p>İstediğini alamayan Haydar, belediyenin kapısına beton duvar örer. Duvar çözülünce iki özel evrak kalır. Birincisi heykelin meydandan kaldırılmasıdır: kaşende CANLI varsa Rıfat uyanır, ama onu taşa çeviren güç bu kez <b>senin</b> kaşene geçer. İkincisi senin mazbatandır. Rıfat'ın durduğu yerde, aynı kâğıdın başında, elinde kaşeyle duruyorsun.</p>
 
 <h3>Finaller</h3>
-<p>Son evrakta kaşenin gücü doğrudan başkana, yani sana uygulanır. Finali kaşende kalan güç ve basıp basmaman belirler.</p>
-<table><tr><th>Son karar</th><th>Final</th></tr>
-<tr><td>Eksi güçle kaşele</td><td><b>İkinci Heykel.</b> Taşa dönersin. Meydanda bir heykel daha vardır. Kapıdan yeni bir başkan girer, masada senin notun durur.</td></tr>
-<tr><td>Artı güçle kaşele</td><td><b>Dev Başkan.</b> Belediye binasından büyük olursun. Herkes seni görür, ama kasaba artık hep senin gölgendedir.</td></tr>
-<tr><td>Kaşeleme</td><td><b>Islak İmza.</b> Kaşeyi kasaya kilitler, mazbatayı tükenmez kalemle imzalarsın. Güçsüz ama gerçek bir başkansın.</td></tr>
-<tr><td>Rıfat'ı uyandır, sonra kaşeleme</td><td><b>Çaylar Benden (gizli, en iyi final).</b> Islak imzayı atarken Rıfat içeri çay getirir: "Ben sana her şeye basma demiştim."</td></tr></table>
+<p>Finali, mazbata önüne geldiğinde kaşende kalan güç ve basıp basmaman belirler. Her final bir haber bülteni olarak gösterilir.</p>
+<table><tr><th>Son karar</th><th>Final haberi</th></tr>
+<tr><td>TAŞ ile kaşele</td><td><b>İkinci Heykel.</b> Meydanda bir heykel daha var. Masada senin notun, kapıda yeni bir başkan.</td></tr>
+<tr><td>DEV ile kaşele</td><td><b>Dev Başkan.</b> Belediye binasından büyüksün. Kasaba artık hep senin gölgende.</td></tr>
+<tr><td>MİNİK ile kaşele</td><td><b>Cep Başkanı.</b> Kalemliğin yanında yaşıyorsun. Evraklar artık senden büyük.</td></tr>
+<tr><td>CANLI ile kaşele</td><td><b>Duramayan Başkan.</b> Hoplamayı bırakamıyorsun. Canlı yayında bile.</td></tr>
+<tr><td>Kaşeleme</td><td><b>Islak İmza.</b> Kaşeyi kasaya kilitler, mazbatayı kalemle imzalarsın. Güçsüz ama gerçek bir başkansın.</td></tr>
+<tr><td>Rıfat'ı uyandır, sonra kaşeleme</td><td><b>Çaylar Benden (gizli, en iyi final).</b> İmzayı atarken Rıfat içeri çay getirir: "Ben sana her şeye basma demiştim."</td></tr></table>
 <div class="box"><p><b>Hikâyenin söylediği:</b> Dokunduğun her şey değişir, dokunan da değişir. Bazen en doğru karar elini çekmektir.</p></div>
 
-<h2>6. Evrak listesi</h2>
-<p>Toplam 16 evrak ve mazbata. Sıra sabittir. "Artı" ve "Eksi" sütunları, kaşenin gücüne göre kasabada görülecek sonuçtur. BÜYÜT ile COŞTUR aynı sonucu, KÜÇÜLT ile SÖNDÜR aynı sonucu farklı şiddette gösterir.</p>
-<table><tr><th>Evrak</th><th>Konu</th><th>Gücü</th><th>Ret</th><th>Artı güç basılırsa</th><th>Eksi güç basılırsa</th></tr>
-<tr><td colspan="6"><b>1. Gün: Miras</b></td></tr>
-<tr><td>Su kesintisi programı</td><td>Su</td><td>KÜÇÜLT</td><td class="n">−2</td><td>Çeşme büyür, fışkırır</td><td>Çeşme damlaya düşer</td></tr>
-<tr><td>Gece gürültü yasağı</td><td>Neşe</td><td>SÖNDÜR</td><td class="n">+2</td><td>Davulcu dev davul çalar</td><td>Kutlama fısıltıya iner</td></tr>
-<tr><td>Pazar esnafına destek</td><td>Kasa</td><td>BÜYÜT</td><td class="n">−2</td><td>Karpuzlar araba kadar olur</td><td>Tezgâhlar kibrit kutusu olur</td></tr>
-<tr><td colspan="6"><b>2. Gün: Kuyruk</b></td></tr>
-<tr><td>Lunapark açılışı</td><td>Neşe</td><td>BÜYÜT</td><td class="n">−2</td><td>Dönme dolap göğe uzar</td><td>Dönme dolap oyuncak olur</td></tr>
-<tr><td>Tarla sulama izni</td><td>Su</td><td>KÜÇÜLT</td><td class="n">−2</td><td>Dere tarlalara dolar</td><td>Dere ip gibi incelir</td></tr>
-<tr><td>Belediyeye kat çıkma (Haydar)</td><td>Kasa</td><td>KÜÇÜLT</td><td class="n">+2</td><td>Bina altın kaplı kuleye döner</td><td>Belediye kulübeye döner</td></tr>
-<tr><td>Dere ıslahı</td><td>Su</td><td>BÜYÜT</td><td class="n">−2</td><td>Dere nehir olur</td><td>Dere kanala sığar</td></tr>
-<tr><td colspan="6"><b>3. Gün: Fırtına</b></td></tr>
-<tr><td>Bulut dağıtma talebi</td><td>Su</td><td>KÜÇÜLT</td><td class="n">+2</td><td>Bulut kasabayı kaplar</td><td>Bulut pamuk şekeri kadar kalır</td></tr>
-<tr><td>Miting yasağı</td><td>Neşe</td><td>KÜÇÜLT</td><td class="n">−2</td><td>Miting konsere döner</td><td>Meydan sessizleşir</td></tr>
-<tr><td>Altın arama ruhsatı (Haydar)</td><td>Kasa</td><td>COŞTUR</td><td class="n">+2</td><td>Yerden altın fışkırır</td><td>Maden bozuk para çıkarır</td></tr>
-<tr><td>Fırtına yardım ödeneği</td><td>Kasa</td><td>KÜÇÜLT</td><td class="n">−2</td><td>Ödenek kendini çoğaltır</td><td>Kasa hızla boşalır</td></tr>
-<tr><td>Baraja su tutma</td><td>Su</td><td>BÜYÜT</td><td class="n">+2</td><td>Baraj göle döner</td><td>Baraj su birikintisi olur</td></tr>
-<tr><td colspan="6"><b>4. Gün: Mazbata</b></td></tr>
-<tr><td>Borç kapatma planı</td><td>Kasa</td><td>SÖNDÜR</td><td class="n">−2</td><td>Alacaklılar üste para verir</td><td>Kasada örümcek kalır</td></tr>
-<tr><td>Zafer şenliği (Haydar)</td><td>Neşe</td><td>COŞTUR</td><td class="n">+2</td><td>Havai fişekler durmaz</td><td>Tek bir maytap yanar</td></tr>
-<tr><td>Kanal temizliği</td><td>Su</td><td>BÜYÜT</td><td class="n">−2</td><td>Kanaldan şelale akar</td><td>Kanal tıkanır</td></tr>
-<tr><td>Heykelin kaldırılması</td><td>Neşe</td><td>SÖNDÜR</td><td class="n">−2</td><td>BÜYÜT: heykel devleşir<br>COŞTUR: <b>Rıfat uyanır</b></td><td>Heykel küçülür, çatlar</td></tr>
-<tr><td><b>Mazbata</b></td><td>Sen</td><td>-</td><td>yok</td><td>Dev Başkan</td><td>İkinci Heykel</td></tr></table>
-<p><b>Denge kontrolü:</b> Bu listedeki tüm kaşele/reddet kombinasyonları hesaplandı.</p>
+<h2>6. Günler ve evraklar</h2>
+<p>Toplam 15 evrak ve mazbata. Sıra sabittir. Oyun, kaşede <b>UÇAN</b> ile başlar.</p>
+<table><tr><th>Evrak (hedef)</th><th>İstenen güç</th><th>Doğru karar</th><th>Neden?</th></tr>
+<tr><td colspan="4"><b>1. Gün.</b> Krizler: Otobüsler karşıya geçemiyor. Meydanda çöp dağı var.</td></tr>
+<tr><td>Otobüsler</td><td>MİNİK</td><td class="n">Kaşele (UÇAN)</td><td>Otobüsler nehrin üstünden uçar.</td></tr>
+<tr><td>Güvercinler</td><td>DEV</td><td class="n">Reddet</td><td>Basarsan çöp için gereken MİNİK gider.</td></tr>
+<tr><td>Çöp dağı</td><td>CANLI</td><td class="n">Kaşele (MİNİK)</td><td>Çöp dağı bir kova kadar kalır.</td></tr>
+<tr><td colspan="4"><b>2. Gün.</b> Krizler: Pazarda yiyecek bitti. İtfaiye trafikte, tepede yangın var.</td></tr>
+<tr><td>Belediye binası (Haydar)</td><td>DEV</td><td class="n">Kaşele (CANLI)</td><td>Bina dans eder, zararsızdır. DEV sana geçer.</td></tr>
+<tr><td>Otobüs durakları</td><td>MİNİK</td><td class="n">Reddet</td><td>DEV'i karpuzlara saklamalısın.</td></tr>
+<tr><td>Karpuzlar</td><td>UÇAN</td><td class="n">Kaşele (DEV)</td><td>Tek karpuz bütün mahalleyi doyurur.</td></tr>
+<tr><td>İtfaiye</td><td>TAŞ</td><td class="n">Kaşele (UÇAN)</td><td>İtfaiye trafiğin üstünden uçar.</td></tr>
+<tr><td colspan="4"><b>3. Gün.</b> Krizler: Dere taşıyor. Kara bulut kasabanın üstüne çöktü.</td></tr>
+<tr><td>Altın madeni (Haydar)</td><td>DEV</td><td class="n">Reddet</td><td>Basarsan TAŞ gider, dere durdurulamaz.</td></tr>
+<tr><td>Dere</td><td>CANLI</td><td class="n">Kaşele (TAŞ)</td><td>Taşkın olduğu yerde donar.</td></tr>
+<tr><td>Ağaçlar</td><td>MİNİK</td><td class="n">Kaşele (CANLI)</td><td>Ağaçlar fırtınadan kaçar. MİNİK sana geçer.</td></tr>
+<tr><td>Kara bulut</td><td>UÇAN</td><td class="n">Kaşele (MİNİK)</td><td>Bulut pamuk şekeri kadar kalır.</td></tr>
+<tr><td colspan="4"><b>4. Gün.</b> Kriz: Haydar belediyenin kapısına beton duvar ördü. Gerisi senin seçimin.</td></tr>
+<tr><td>Beton duvar</td><td>MİNİK</td><td class="n">Kaşele (UÇAN)</td><td>Duvar havalanır, kapı açılır.</td></tr>
+<tr><td>Havai fişekler</td><td>CANLI</td><td class="n">Serbest</td><td>Rıfat'ı uyandıracak CANLI buradadır.</td></tr>
+<tr><td>Meydan bankları</td><td>DEV</td><td class="n">Serbest</td><td>CANLI'yı harcatan son ayartma.</td></tr>
+<tr><td>Heykel</td><td>TAŞ</td><td class="n">Serbest</td><td>CANLI basılırsa Rıfat uyanır.</td></tr>
+<tr><td><b>Mazbata (sen)</b></td><td>-</td><td class="n">Serbest</td><td>Finali belirler.</td></tr></table>
+<p><b>Çözülebilirlik kontrolü:</b> Her günün bütün kaşele/reddet yolları hesaplandı.</p>
 <ul>
-<li>Her şeyi kaşeleyen 3. günde, her şeyi reddeden 2. günde kaybeder.</li>
-<li>1. günde kaybetmek mümkün değildir, oyuncu kuralı güvenle öğrenir.</li>
-<li>Bir güne hangi durumda girilirse girilsin o günü bitirmenin en az bir yolu vardır.</li>
-<li>Dört finalin dördüne de ulaşılabilir.</li>
+<li>1, 2 ve 3. günlerin tek bir doğru yolu vardır. Her şeyi kaşeleyen de her şeyi reddeden de bu günleri geçemez.</li>
+<li>4. günde duvarı çözen oyuncu altı finalin hepsine ulaşabilir.</li>
+<li>4. günde her şeye basan oyuncu, tıpkı Rıfat gibi taşa döner.</li>
 </ul>
-<p>Bir sayı veya sıra değişirse bu kontrol yeniden yapılmalıdır.</p>
+<p>Evrak sırası veya güçler değişirse bu kontrol yeniden yapılmalıdır.</p>
 
-<h2>7. Ekran, sanat ve ses</h2>
+<h2>7. Mekân, sanat ve ses</h2>
 <ul>
-<li><b>Tek ekran:</b> Altta masa, ortada evrak, sağda kaşe, solda ret kutusu ve sıradaki evrak. Üstte geniş pencereden canlı kasaba ve üç gösterge.</li>
-<li><b>Stil:</b> Sıcak, oyuncak maket gibi düşük poligonlu kasaba. Masada kâğıt dokusu ve kırmızı mürekkep.</li>
-<li><b>Güç okunurluğu:</b> Her gücün kendi ikonu, adı ve sayısı vardır; yalnızca renge güvenilmez. Kaşenin gücü kaşenin sapında yazar.</li>
-<li><b>Takas anı:</b> Oyunun en önemli animasyonu. Darbe, mürekkep sıçraması, iki ikonun birbirinin yerine uçması, ardından kasabada tepki.</li>
-<li><b>Ses:</b> Tok kaşe sesi, güç başına bir efekt, neşeye göre canlanan veya sönen kasaba müziği.</li>
+<li><b>Makam odası:</b> Oyuncunun dolaştığı tek yer. Masa, sandalye, kaşe, RET kutusu, gündem kâğıdı ve masanın karşısında büyük bir televizyon.</li>
+<li><b>Şehir:</b> Oyuncu gitmez, televizyondan izler. Bu yüzden her yerin değil, yalnızca haber kameralarının gördüğü yerlerin güzel olması yeterlidir.</li>
+<li><b>Haber görüntüsü:</b> Damgacık TV logosu, "SON DAKİKA" bandı ve altta kayan komik haber yazısı.</li>
+<li><b>Takas anı:</b> Darbe, mürekkep sıçraması, iki gücün yer değiştirmesi, ardından televizyona geçiş.</li>
+<li><b>Güç okunurluğu:</b> Her gücün adı ve ikonu birlikte görünür; yalnızca renge güvenilmez.</li>
+<li><b>Ses:</b> Tok kaşe sesi, haber jeneriği, güç başına bir efekt.</li>
 </ul>
 
 <h2>8. Yapım kapsamı</h2>
+<h3>Haritayı yapan için: gerekli yerler</h3>
+<p>Her hedefin yanında onu gören bir haber kamerası noktası olmalıdır. Yerler birbirine yakın olabilir.</p>
+<ul>
+<li><b>Meydan:</b> güvercinler, çöp dağı, heykel, banklar, havai fişekler, belediye binası ve kapısındaki beton duvar.</li>
+<li><b>Yol ve nehir:</b> yıkık köprü, otobüsler, duraklar, itfaiye, dere, ağaçlar.</li>
+<li><b>Pazar ve tepe:</b> karpuzlar, altın madeni, yangın, kara bulut.</li>
+</ul>
 <h3>Teknik özet</h3>
 <ul>
-<li>Tek sahne. Evraklar veri olarak tutulur (ScriptableObject): başlık, konu, güç, ret bedeli, metinler, hedef nesne.</li>
-<li>Kaşelemede sıra önemlidir: önce kaşenin gücü göstergeye uygulanır, sonra takas yapılır, en son animasyon oynar.</li>
-<li>Dört gücün görsel etkisi genel yazılır (ölçek, zıplama, renk, parçacık) ve her nesnede aynısı kullanılır. Tablodaki sonuçlar bu etkiler ile kısa bir metinle anlatılır; evrak başına özel animasyon yapılmaz. Projedeki DOTween bunun için yeterlidir.</li>
-<li>Gün başındaki durum saklanır, kaybedince oraya dönülür.</li>
+<li>Beş güç tek bir ortak bileşenle yazılır ve her hedefte aynısı çalışır: UÇAN yükseltir, DEV ve MİNİK ölçekler, TAŞ griye boyayıp durdurur, CANLI zıplatır. Hedef başına özel animasyon gerekmez.</li>
+<li>Televizyon ekranı, şehirdeki tek bir haber kamerasının görüntüsünü gösterir (Render Texture). Kamera, kaşelenen hedefin noktasına geçer. Kullanılmadığında kapatılır.</li>
+<li>Haber metni "hedef + güç" kalıbıyla üretilir: "Otobüsler uçuyor!" Yalnızca doğru çözümlere özel cümle yazılır.</li>
+<li>Evraklar ve günler veri olarak tutulur (ScriptableObject): hedef, güç, krizler, haber cümleleri.</li>
 </ul>
 <h3>Öncelik sırası</h3>
 <ol>
-<li><b>Önce:</b> Takas, üç gösterge, 1. gün. Gri kutularla oynanır ve eğlenceli olduğu görülür.</li>
-<li><b>Sonra:</b> Dört günün evrakları, mazbata, dört final (her biri tek görsel ve metin).</li>
-<li><b>En son:</b> Kasaba tepkileri, ses, cila.</li>
+<li><b>Önce:</b> 1. gün. Beş güç, televizyon ve son dakika haberi; şehir yerine gri kutular.</li>
+<li><b>Sonra:</b> Dört gün, sabah ve akşam haberleri, mazbata, finaller.</li>
+<li><b>En son:</b> Gerçek harita, ses, cila.</li>
 </ol>
-<p><b>Yetişmezse kesilecek:</b> 2. gün çıkarılır, mühür izi sahnesi 1. günün sonuna taşınır ve denge yeniden kontrol edilir. Takas animasyonu ile mazbata finali kesilmez, temayı onlar taşır.</p>
+<p><b>Yetişmezse kesilecek:</b> Önce Cep Başkanı ve Duramayan Başkan finalleri tek görsele indirilir. Sonra 2. ve 3. gün birlikte çıkarılır; bu durumda 4. gün UÇAN ile başlatılır, mühür izi ve defter 1. günün sonuna taşınır. Televizyon ile mazbata kesilmez, temayı onlar taşır.</p>
 </body></html>

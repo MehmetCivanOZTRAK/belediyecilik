@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3406af4064956c14d9b7c2a45da458a9, type: 3}
+  m_Name: Gun1
+  m_EditorClassIdentifier: Assembly-CSharp::DayData
+  title: "1. G\xFCn: Miras"
+  crises:
+  - target: 0
+    solutions: 00000000
+    crisisNews: "K\xF6pr\xFC y\u0131k\u0131ld\u0131, otob\xFCsler kar\u015F\u0131ya
+      ge\xE7emiyor!"
+    solvedNews: "Otob\xFCsler r\xF6tars\u0131z havaland\u0131, nehir a\u015F\u0131ld\u0131!"
+    unsolvedNews: "Yolcular h\xE2l\xE2 nehrin k\u0131y\u0131s\u0131nda bekliyor."
+  - target: 2
+    solutions: 02000000
+    crisisNews: "Grev s\xFCr\xFCyor, meydanda \xE7\xF6p da\u011F\u0131 b\xFCy\xFCyor!"
+    solvedNews: "\xC7\xF6p da\u011F\u0131 bir kovaya s\u0131\u011Fd\u0131, meydan
+      tertemiz!"
+    unsolvedNews: "\xC7\xF6p da\u011F\u0131 yerinde, kokusu kom\u015Fu il\xE7ede."
+  documents:
+  - {fileID: 11400000, guid: d98ba2390d25fdc4099be17e8fb96f1f, type: 2}
+  - {fileID: 11400000, guid: 20b4a0df640e71c4f87903c32bcf9dee, type: 2}
+  - {fileID: 11400000, guid: df1cef6b2cd0bd149bd2b9c9ef2fd8d9, type: 2}
+  successMessage: "Nermin: R\u0131fat Bey de ilk g\xFCn b\xF6yle bakm\u0131\u015Ft\u0131,
+    ba\u015Fkan\u0131m."
+  failMessage: "Nermin: Kimse bug\xFCn\xFC hat\u0131rlamak istemiyor. Ba\u015Ftan
+    alal\u0131m, ba\u015Fkan\u0131m."
